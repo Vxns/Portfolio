@@ -183,6 +183,90 @@ const PROJEKTE = [
     { src: "images/wetterstation-windmesser.jpg", caption: "Wetterstation im Laborbetrieb mit rotierendem Schalenanemometer." }
   ]
 },
+{
+  titel: "Local Dashboard",
+  jahr: "2026",
+  bereich: "Privat",
+  tags: ["Android", "Windows", "Node.js", "JavaScript", "HTML", "CSS", "Libre Hardware Monitor"],
+  kurz: "Ein altes Android-Handy als Zweitdisplay nutzen, um Temperaturen, Auslastung und Lüfterwerte eines Windows-PCs live anzuzeigen.",
+  text: "Für das Projekt entstand ein browserbasiertes Dashboard, das auf einem alten Android-Handy im Vollbild läuft. Libre Hardware Monitor liest die Sensoren des Windows-PCs aus. Ein Node.js-Server bereitet die Werte auf und stellt sie dem Handy im lokalen Netzwerk bereit. Die Oberfläche zeigt CPU- und GPU-Temperatur, Auslastung und RAM-Belegung als Live-Werte mit Verlaufskurven. Animierte Balken zeigen Auslastung und Lüfteransteuerung. Pro Lüfter werden Drehzahl und Ansteuerung gemeinsam angezeigt, sofern beide Messwerte verfügbar sind. Ein Demo-Modus ermöglicht die Vorschau mit simulierten Werten.",
+  specs: [
+    ["Messgrößen", "CPU- und GPU-Temperatur, CPU- und GPU-Auslastung, RAM-Belegung"],
+    ["Lüfterwerte", "Drehzahl in RPM und Ansteuerung in Prozent"],
+    ["Hardware", "Windows-PC / Android-Handy"],
+    ["Datenquelle", "Libre Hardware Monitor"],
+    ["Software", "Node.js, JavaScript, HTML, CSS"],
+    ["Verbindung", "HTTP im lokalen Netzwerk"]
+  ],
+  bilder: [
+    { src: "images/local-dashboard-live-pc.jpg", caption: "Live-Ansicht mit Temperaturkurven, animierten Auslastungsbalken und Lüfterwerten am PC." },
+    { src: "images/local-dashboard-live-phone.jpg", caption: "Live-Ansicht mit Temperaturkurven, animierten Auslastungsbalken und Lüfterwerten am Handy." }
+  ]
+},
+{
+  titel: "MiniCam – Android als Webcam",
+  jahr: "2026",
+  bereich: "Privat",
+  tags: ["Android", "Kotlin", "CameraX", "MJPEG", "HTTP", "OBS Studio"],
+  kurz: "Eine Android-App entwickeln, die das Handy als Webcam für den PC nutzbar macht und Livebild und Kamerasteuerung im lokalen Netzwerk bereitstellt.",
+  text: "MiniCam erfasst das Kamerabild mit CameraX und überträgt es als MJPEG-Stream über einen HTTP-Server auf dem Handy. Am PC lässt sich das Livebild im Browser öffnen oder als Quelle in OBS Studio einbinden. Über die virtuelle Kamera von OBS kann das Bild anschließend in Anwendungen wie Discord verwendet werden. Zoom, Auflösung, Bildrate und Kamerawechsel lassen sich während des Betriebs in der App oder über eine Browseroberfläche steuern. Bei einem Ausfall des Bildsignals versucht die App, die Kamera automatisch neu einzubinden.",
+  specs: [
+    ["Plattform", "Android ab Version 7.0"],
+    ["Kamera", "CameraX / Front- und Rückkamera"],
+    ["Übertragung", "MJPEG über HTTP im lokalen Netzwerk"],
+    ["Auflösung", "640 × 480, 720p oder 1080p"],
+    ["Steuerung", "Android-App und Browseroberfläche mit Livebild"],
+    ["PC-Integration", "OBS Studio / OBS Virtual Camera"]
+  ],
+  bilder: [
+    {
+      src: "images/MiniCam-OBS.png",
+      caption: "Das Livebild der Android-Kamera als Quelle in OBS Studio."
+    },
+    {
+      src: "images/MiniCam-Dashboard.png",
+      caption: "Browseroberfläche mit Livebild und Einstellungen für Zoom, Auflösung und Bildrate."
+    },
+    {
+      src: "images/MiniCam-Dashboard.phone.jpg",
+      caption: "MiniCam auf Android mit Kameraeinstellungen und lokaler Stream-Adresse."
+    }
+  ]
+},
+{
+  titel: "PocketNAS – Android als Dateiserver",
+  jahr: "2026",
+  bereich: "Privat",
+  tags: ["Android", "Kotlin", "HTTPS", "Android Keystore", "HTML", "CSS", "JavaScript"],
+  kurz: "Ein Android-Handy als Dateiserver im Heimnetz nutzen und Dateien vom PC oder Tablet aus im Browser verwalten.",
+  text: "PocketNAS betreibt einen HTTPS-Server direkt auf dem Android-Gerät. Nach der Anmeldung können Dateien per Drag-and-drop hochgeladen, heruntergeladen, umbenannt oder verschoben werden. Die Browseroberfläche bietet eine Mehrfachauswahl, eine Bildergalerie und Vorschauen für Medien und Dokumente. Die App verwaltet ihren eigenen NAS-Speicher. Ein zusätzlich freigegebener Handyordner, etwa für Fotos oder Downloads, bleibt schreibgeschützt. Für HTTPS erzeugt die App ihren Schlüssel im Android Keystore und verwendet ein selbstsigniertes Zertifikat.",
+  specs: [
+    ["Plattform", "Android ab Version 8.0"],
+    ["Zugriff", "HTTPS im Heimnetz mit Admin-Anmeldung"],
+    ["Speicher", "App-eigene Dateiablage und ein optionaler schreibgeschützter Handyordner"],
+    ["Dateiverwaltung", "Drag-and-drop-Upload, Download, Mehrfachauswahl, Umbenennen und Verschieben"],
+    ["Vorschau", "Bildergalerie, Video, Audio, PDF und Text"],
+    ["Technik", "Kotlin, Android Keystore, Storage Access Framework, HTML, CSS und JavaScript"]
+  ],
+  bilder: [
+    {
+      src: "images/PocketNas-Liste.png",
+      caption: "Listenansicht mit Bildvorschau für gespeicherte Dateien."
+    },
+    {
+      src: "images/PocketNas-Galarie.png",
+      caption: "Galerieansicht mit Bildvorschau für gespeicherte Dateien."
+    },
+    {
+      src: "images/PocketNas-PhoneView.jpg",
+      caption: "Oberfläche der Android-App zum Verwalten des Dateiservers."
+    },
+    {
+      src: "images/PocketNas-Dashboard.jpg",
+      caption: "Android-App zum Starten des Dateiservers und Freigeben eines Handyordners."
+    }
+  ]
+},
   
 ];
 
@@ -268,13 +352,44 @@ const LABOR = [
 
 /* ---------------- KENNTNISSE ---------------- */
 const KENNTNISSE = [
-  { gruppe: "Programmierung & Web", items: ["C / Embedded C", "C++", "Java", "JavaScript", "HTML / CSS", "Python", "SQL"] },
-  { gruppe: "Entwurf & Simulation", items: ["VHDL", "Quartus II", "LTspice", "MATLAB", "Simulink", "µC51 IDE"] },
-  { gruppe: "Hardware & Systeme", items: ["8051-Mikrocontroller", "Arduino Uno", "Raspberry Pi", "FPGA / DE2-115", "Linux" , "ESP-32", "Windows"] },
-  { gruppe: "Gebäudeautomation & Schnittstellen", items: ["KNX / ETS", "DALI", "digitalSTROM", "SPI", "Serielle Kommunikation"] },
-  { gruppe: "Messtechnik & Labor", items: ["Oszilloskop", "Multimeter", "Labornetzteil", "Messwerterfassung", "AD-/DA-Wandlung", "Schaltungsaufbau"] },
-  { gruppe: "IT", items: ["Datenbanken", "Datenkommunikation", "Betriebssysteme & Netzwerke", "PC-Aufbau & Fehlersuche"] },
-  { gruppe: "Fachliche Grundlagen", items: ["Regelungstechnik", "Automatisierungstechnik","Digitaltechnik", "Elektrische Maschinen", "IT-Sicherheit", "Elektronik", "Programmierung"] },
-  { gruppe: "Office & Design", items: ["Microsoft Office", "LibreOffice", "Krita"] },
-  { gruppe: "Private kreative Projekte", items: ["Blender", "Luau", "FL-Studio"] },
+  {
+    gruppe: "Programmierung & Web",
+    items: ["C / Embedded C", "C++", "Java", "Kotlin", "Python", "JavaScript", "HTML / CSS", "Node.js", "SQL", "LuaU"]
+  },
+  {
+    gruppe: "Android-Entwicklung",
+    items: ["Android Studio", "Gradle", "CameraX", "Android Keystore", "Storage Access Framework"]
+  },
+  {
+    gruppe: "Netzwerke & Server",
+    items: ["Lokale HTTP- und HTTPS-Server", "TLS-Zertifikate", "Anmeldung und Sitzungsverwaltung", "Datenkommunikation", "Datenbanken"]
+  },
+  {
+    gruppe: "Monitoring & Medien",
+    items: ["Live-Dashboards", "Libre Hardware Monitor", "MJPEG-Streaming", "OBS Studio / OBS Virtual Camera"]
+  },
+  {
+    gruppe: "Embedded Systems & Digitaltechnik",
+    items: ["8051-Mikrocontroller", "Arduino Uno", "ESP32", "Raspberry Pi", "FPGA / DE2-115", "VHDL", "Quartus II", "µC51 IDE"]
+  },
+  {
+    gruppe: "Simulation & Regelungstechnik",
+    items: ["LTspice", "MATLAB", "Simulink", "Regelungstechnik", "Automatisierungstechnik"]
+  },
+  {
+    gruppe: "Gebäudeautomation & Schnittstellen",
+    items: ["KNX / ETS", "DALI", "digitalSTROM", "SPI", "Serielle Kommunikation"]
+  },
+  {
+    gruppe: "Elektronik & Messtechnik",
+    items: ["Schaltungsaufbau", "Messwerterfassung", "A/D- und D/A-Wandlung", "Oszilloskop", "Multimeter", "Labornetzteil", "Elektrische Maschinen"]
+  },
+  {
+    gruppe: "Betriebssysteme & PC-Technik",
+    items: ["Linux", "Windows", "PC-Aufbau & Fehlersuche", "Grundlagen der IT-Sicherheit"]
+  },
+  {
+    gruppe: "Office & Kreativtools",
+    items: ["Microsoft Office", "LibreOffice", "Krita", "Blender", "FL Studio", "Teams", "Zoom"]
+  }
 ];
